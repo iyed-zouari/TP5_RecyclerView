@@ -1,0 +1,39 @@
+public class MainActivity extends AppCompatActivity {
+    EditText input;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        input = findViewById(R.id.input);
+    }
+
+    public void call(View view) {
+        String numero = input.getText().toString();
+        Intent intent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + numero));
+        startActivity(intent);
+    }
+
+    public void dial(View view) {
+        String numero = input.getText().toString();
+        Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + numero));
+        startActivity(intent);
+    }
+}
+
+    public void web(View view) {
+        String url = input.getText().toString();
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        startActivity(intent);
+    }
+
+    public void apps(View view) {
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_SETTINGS);
+        startActivity(intent);
+    }
+
+    public void wifi(View view) {
+        Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS);
+        startActivity(intent);
+    }
+}
